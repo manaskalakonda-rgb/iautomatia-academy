@@ -1,0 +1,98 @@
+<!-- =====================================================================
+         6. ENQUIRY – Registration form (saved to NocoDB)
+         ===================================================================== -->
+    <section class="section theme-light" id="enquire">
+      <div class="container enquire-grid">
+        <div class="enquire-copy">
+          <p class="eyebrow">Visit our Hyderabad Center</p>
+          <h1>Don&rsquo;t choose an automation course from a brochure. Come see the lab first.</h1>
+          <p class="cta-lead">Watch the cobot run. See the PLC panel. Talk to the instructor. Then decide.</p>
+          <ul class="ticks">
+            <li>Program, batch, fee &amp; EMI guidance</li>
+            <li>Free &mdash; no payment needed to book</li>
+          </ul>
+        </div>
+
+        <!-- Registration form: plain HTML, so it shows instantly. POST /api/register checks it and forwards it to the
+             NocoDB form (src/server/registration.ts), so entries land in the same NocoDB table as before.
+             Fields and options must match NocoDB: if you change the form there, change it here and in registration.ts. -->
+        <div class="enquiry-form theme-dark">
+          <form class="reg-form" method="post" action="/api/register" data-register>
+            <div class="reg-head">
+              <h2>Book your free lab demo</h2>
+              <p>Fill out the details below, and our program advisors will get in touch with you.</p>
+            </div>
+            <div class="reg-field">
+              <label for="reg-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="reg-name" name="name" type="text" required autocomplete="name" maxlength="100" />
+              <p class="reg-error" id="reg-name-error" hidden></p>
+            </div>
+            <div class="reg-field">
+              <label for="reg-email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input id="reg-email" name="email" type="email" required autocomplete="email" maxlength="254" />
+              <p class="reg-error" id="reg-email-error" hidden></p>
+            </div>
+            <div class="reg-field">
+              <label for="reg-phone">Contact number <span class="req" aria-hidden="true">*</span></label>
+              <input id="reg-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="98765 43210" />
+              <p class="reg-error" id="reg-phone-error" hidden></p>
+            </div>
+            <div class="reg-field">
+              <label for="reg-college">College / university name <span class="req" aria-hidden="true">*</span></label>
+              <input id="reg-college" name="college" type="text" required maxlength="150" />
+              <p class="reg-error" id="reg-college-error" hidden></p>
+            </div>
+            <div class="reg-row">
+              <div class="reg-field">
+                <label for="reg-year">Current year of study <span class="req" aria-hidden="true">*</span></label>
+                <select id="reg-year" name="year" required>
+                  <option value="" selected disabled>Select&hellip;</option>
+                  <option value="B Tech 1st year">B Tech 1st year</option>
+                  <option value="B Tech 2nd year">B Tech 2nd year</option>
+                  <option value="B Tech 3rd year">B Tech 3rd year</option>
+                  <option value="Final Year">Final Year</option>
+                  <option value="Graduated">Graduated</option>
+                </select>
+                <p class="reg-error" id="reg-year-error" hidden></p>
+              </div>
+              <div class="reg-field">
+                <label for="reg-branch">Branch / department <span class="req" aria-hidden="true">*</span></label>
+                <select id="reg-branch" name="branch" required>
+                  <option value="" selected disabled>Select&hellip;</option>
+                  <option value="ECE">ECE</option>
+                  <option value="EEE">EEE</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Computer Science">Computer Science</option>
+                </select>
+                <p class="reg-error" id="reg-branch-error" hidden></p>
+              </div>
+            </div>
+            <div class="reg-field">
+              <label for="reg-track">Preferred upskilling track <span class="req" aria-hidden="true">*</span></label>
+              <select id="reg-track" name="track" required>
+                <option value="" selected disabled>Select&hellip;</option>
+                <option value="3Months">3 months</option>
+                <option value="6 Months">6 months</option>
+              </select>
+              <p class="reg-error" id="reg-track-error" hidden></p>
+            </div>
+            <!-- Left empty by people; bots that fill every field are ignored -->
+            <div class="reg-hp" aria-hidden="true">
+              <label for="reg-website">Website</label>
+              <input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn btn-accent btn-lg btn-block reg-submit" type="submit">Book My Free Demo</button>
+            <p class="reg-status" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <div class="reg-done" tabindex="-1" hidden>
+            <h2>Thank you!</h2>
+            <p>One of our team members will review your details and get back to you shortly.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20book%20a%20free%20lab%20demo." target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+
+          <p class="enquiry-fallback">Form not working? <a href="https://app.nocodb.com/nc/form/5500795e-dd8f-4758-ae46-6c3625a4bdee?nc-theme=light" target="_blank" rel="noopener">Open Registration Form &rarr;</a></p>
+        </div>
+      </div>
+    </section>

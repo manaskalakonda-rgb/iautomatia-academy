@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import express, { type NextFunction, type Request, type Response } from "express";
+import { HONEYPOT, submitToNocoDB, validateRegistration, type Registration } from "./registration.js";
 import type { EnquiryStore } from "./store.js";
 
 export interface AppOptions {
@@ -8,15 +9,18 @@ export interface AppOptions {
   store: EnquiryStore;
   /** When set, GET /api/enquiries returns saved enquiries to requests with "Authorization: Bearer <token>". */
   adminToken?: string;
+  /** Where registrations from the /contact form go. Default: the NocoDB shared form (tests pass a stub). */
+  submitRegistration?: (record: Registration) => Promise<void>;
 }
 
-// The page loads its own scripts/styles/images, the YouTube thumbnail and player, and the NocoDB registration form.
+// The page loads its own scripts/styles/images and the YouTube thumbnail and player.
+// The registration form is our own (POST /api/register); the server, not the browser, talks to NocoDB.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data: https://i.ytimg.com",
-  "frame-src https://www.youtube-nocookie.com https://app.nocodb.com",
+  "frame-src https://www.youtube-nocookie.com",
   "connect-src 'self'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -47,7 +51,45 @@ export function createApp(options: AppOptions): express.Express {
     res.json({ ok: true });
   });
 
-  // New enquiries go to the NocoDB form; this lists the ones the site's own form saved before.
+  // Registration form on /contact: check, then forward to NocoDB. Answers JSON to the page's script;
+  // a plain form post (JavaScript off) gets a redirect to /thanks instead.
+  const submitRegistration = options.submitRegistration ?? submitToNocoDB;
+  app.post(
+    "/api/register",
+    express.json({ limit: "10kb" }),
+    express.urlencoded({ extended: false, limit: "10kb" }),
+    async (req, res) => {
+      const wantsJson = req.is("application/json") !== false;
+      const body = (req.body ?? {}) as Record<string, unknown>;
+
+      if (typeof body[HONEYPOT] === "string" && body[HONEYPOT] !== "") {
+        // Bot: pretend it worked, send nothing.
+        if (wantsJson) res.json({ ok: true });
+        else res.redirect(303, "/thanks");
+        return;
+      }
+
+      const result = validateRegistration(body);
+      if ("errors" in result) {
+        if (wantsJson) res.status(400).json({ message: "Please check the highlighted fields.", errors: result.errors });
+        else res.redirect(303, "/contact?error=invalid");
+        return;
+      }
+
+      try {
+        await submitRegistration(result.record);
+      } catch (err) {
+        console.error(err);
+        if (wantsJson) res.status(502).json({ message: "Sorry, we couldn't send your details just now." });
+        else res.redirect(303, "/contact?error=send");
+        return;
+      }
+      if (wantsJson) res.json({ ok: true });
+      else res.redirect(303, "/thanks");
+    },
+  );
+
+  // Enquiries the site's old built-in form saved (new registrations go to NocoDB).
   app.get("/api/enquiries", async (req, res, next) => {
     if (!options.adminToken) {
       res.status(404).json({ message: "Not found" });
@@ -71,7 +113,17 @@ export function createApp(options: AppOptions): express.Express {
   });
 
   // No long-lived caching: file names are not versioned, so browsers revalidate (ETag) and see edits right away.
-  if (options.publicDir) app.use(express.static(options.publicDir, { extensions: ["html"], maxAge: 0 }));
+  // extensions: /programs serves programs.html (Vercel does the same with cleanUrls).
+  if (options.publicDir) {
+    const publicDir = options.publicDir;
+    app.use(express.static(publicDir, { extensions: ["html"], maxAge: 0 }));
+    app.use((req, res, next) => {
+      if (req.method !== "GET" && req.method !== "HEAD") return next();
+      res.status(404).sendFile("404.html", { root: publicDir }, (err) => {
+        if (err) next(); // 404.html not built: fall through to Express's plain 404
+      });
+    });
+  }
 
   // Malformed JSON and unexpected errors.
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

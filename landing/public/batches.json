@@ -1,0 +1,12 @@
+{
+  "_help": [
+    "Upcoming batches shown on the website: notification bar (every page), Home (next 3) and Programs (all).",
+    "One entry per batch. program: Foundation, Integrator or Specialist. start: YYYY-MM-DD.",
+    "Optional: timing (free text), seatsLeft (number; 0 = full, 3 or fewer shows 'Only N seats left'), status (e.g. 'Filling fast', 'Full').",
+    "Batches disappear from the site by themselves once their start date has passed. Order doesn't matter.",
+    "notice: optional message for the notification bar, e.g. 'Admissions open for January batches'. Leave it empty to announce the next batch.",
+    "After editing, run `npm run build` (it checks this file) or just push: the Vercel build checks it too."
+  ],
+  "notice": "",
+  "batches": []
+}

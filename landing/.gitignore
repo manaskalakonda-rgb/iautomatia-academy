@@ -1,6 +1,8 @@
 node_modules/
 dist/
 public/js/
+# pages built from src/pages by scripts/build-pages.mjs
+public/*.html
 data/
 .env
 public/assets/photos/manifest.json

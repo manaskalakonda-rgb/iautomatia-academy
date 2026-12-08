@@ -1,6 +1,9 @@
 // iAutomatia Academy – landing page interactions (no frameworks).
 // Compiled to public/js/client/main.js and loaded as an ES module.
 
+import { initBatches } from "./batches.js";
+import { initRegisterForm } from "./register.js";
+
 const PHOTO_EXTS = ["jpg", "jpeg", "png", "webp"] as const;
 
 function $<T extends Element>(selector: string, root: ParentNode = document): T | null {
@@ -29,24 +32,27 @@ function initNav(): void {
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   });
   $$<HTMLAnchorElement>("a", nav).forEach((link) => link.addEventListener("click", closeNav));
+  // The current page's menu item is marked aria-current="page" at build time (scripts/build-pages.mjs).
+}
 
-  // Highlight the section currently in view.
-  const navLinks = $$<HTMLAnchorElement>('a[href^="#"]:not(.btn)', nav);
-  if (!("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
-      });
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
-  navLinks.forEach((a) => {
-    const href = a.getAttribute("href");
-    const section = href ? document.querySelector(href) : null;
-    if (section) observer.observe(section);
-  });
+// ---------- Old single-page links ----------
+// The site used to be one page with #sections; send old links and bookmarks (e.g. /#programs) to the page that now holds that section.
+const MOVED_SECTIONS: Record<string, string> = {
+  programs: "/programs",
+  careers: "/programs#careers",
+  curriculum: "/syllabus",
+  lab: "/lab",
+  projects: "/lab#projects",
+  faq: "/faq",
+  enquire: "/contact",
+};
+
+function redirectOldLinks(): boolean {
+  if (location.pathname !== "/" && location.pathname !== "/index.html") return false;
+  const target = MOVED_SECTIONS[location.hash.slice(1)];
+  if (!target) return false;
+  location.replace(target);
+  return true;
 }
 
 // ---------- Photos ----------
@@ -60,7 +66,7 @@ interface MediaManifest {
 let manifest: Promise<MediaManifest> | null = null;
 
 function loadManifest(): Promise<MediaManifest> {
-  manifest ??= fetch("assets/photos/manifest.json", { cache: "no-cache" })
+  manifest ??= fetch("/assets/photos/manifest.json", { cache: "no-cache" })
     .then((res): Promise<Partial<MediaManifest>> | Partial<MediaManifest> => (res.ok ? (res.json() as Promise<Partial<MediaManifest>>) : {}))
     .then((body) => ({ files: body.files ?? [], media: body.media ?? [] }))
     .catch(() => ({ files: [], media: [] }));
@@ -76,7 +82,7 @@ async function findPhoto(name: string): Promise<string | null> {
   const files = await listPhotos();
   for (const ext of PHOTO_EXTS) {
     const file = `${name}.${ext}`;
-    if (files.includes(file)) return `assets/photos/${file}`;
+    if (files.includes(file)) return `/assets/photos/${file}`;
   }
   return null;
 }
@@ -214,9 +220,14 @@ function initYear(): void {
   if (year) year.textContent = String(new Date().getFullYear());
 }
 
-initNav();
-initPhotoSlots();
-void initBgVideo({ section: ".hero", layer: ".hero-bg", video: "hero-bg-video.mp4", mobileVideo: "hero-bg-video-mobile.mp4", poster: "hero-bg-poster.jpg" })
-  .then((shown) => (shown ? undefined : initHeroSlideshow()));
-void initBgVideo({ section: "#lab", layer: ".section-bg", video: "lab-bg-video.mp4", mobileVideo: "lab-bg-video-mobile.mp4", poster: "lab-bg-poster.jpg", lazy: true });
-initYear();
+// Each page only has some of these sections; the init functions skip what isn't there.
+if (!redirectOldLinks()) {
+  initNav();
+  initPhotoSlots();
+  void initBgVideo({ section: ".hero", layer: ".hero-bg", video: "hero-bg-video.mp4", mobileVideo: "hero-bg-video-mobile.mp4", poster: "hero-bg-poster.jpg" })
+    .then((shown) => (shown ? undefined : initHeroSlideshow()));
+  void initBgVideo({ section: "#lab", layer: ".section-bg", video: "lab-bg-video.mp4", mobileVideo: "lab-bg-video-mobile.mp4", poster: "lab-bg-poster.jpg", lazy: true });
+  void initBatches();
+  initRegisterForm();
+  initYear();
+}

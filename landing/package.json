@@ -10,12 +10,15 @@
   "scripts": {
     "build:client": "tsc -p tsconfig.client.json",
     "build:server": "tsc -p tsconfig.server.json",
-    "build": "node scripts/photo-manifest.mjs && npm run build:client && npm run build:server",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build": "node scripts/photo-manifest.mjs && node scripts/check-batches.mjs && npm run build:pages && npm run build:client && npm run build:server",
     "start": "node dist/server/index.js",
-    "dev": "node scripts/photo-manifest.mjs && npm run build:client && tsx watch src/server/index.ts",
+    "dev": "node scripts/photo-manifest.mjs && npm run build:pages && npm run build:client && tsx watch src/server/index.ts",
     "dev:client": "tsc -p tsconfig.client.json --watch",
+    "dev:pages": "node --watch-path=src/pages --watch-path=scripts/build-pages.mjs scripts/build-pages.mjs",
+    "check:form": "tsx scripts/check-nocodb-form.ts",
     "typecheck": "tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.server.json --noEmit",
-    "test": "tsx --test test/*.test.ts"
+    "test": "node scripts/build-pages.mjs && tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
