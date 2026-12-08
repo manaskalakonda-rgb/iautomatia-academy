@@ -8,5 +8,10 @@
     "After editing, run `npm run build` (it checks this file) or just push: the Vercel build checks it too."
   ],
   "notice": "",
-  "batches": []
+  "batches": [
+    { "program": "Foundation", "start": "2027-01-11", "timing": "Weekday · Morning", "seatsLeft": 5 },
+    { "program": "Integrator", "start": "2027-01-16", "timing": "Weekend (Sat–Sun)", "status": "Filling fast" },
+    { "program": "Specialist", "start": "2027-01-18", "timing": "Weekday · Evening", "seatsLeft": 8 },
+    { "program": "Foundation", "start": "2027-02-06", "timing": "Weekend (Sat–Sun)", "seatsLeft": 12 }
+  ]
 }
