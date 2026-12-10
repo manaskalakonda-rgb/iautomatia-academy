@@ -103,7 +103,8 @@ function renderBatch(batch: Batch, today: Date): HTMLLIElement {
 
   const when = el("time", "batch-date");
   when.dateTime = batch.start;
-  when.append(el("span", "batch-day", String(date.getDate())), el("span", "batch-month", date.toLocaleDateString("en-IN", { month: "short" })));
+  // Calendar-icon style: month above the day.
+  when.append(el("span", "batch-month", date.toLocaleDateString("en-IN", { month: "short" })), el("span", "batch-day", String(date.getDate())));
 
   const info = el("div", "batch-info");
   const title = el("h3", "batch-program", batch.program);

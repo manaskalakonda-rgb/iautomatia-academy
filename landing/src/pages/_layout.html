@@ -2,35 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <!-- Shared shell for every page: scripts/build-pages.mjs fills in the double-brace slots and writes public/<page>.html -->
   <title>{{title}}</title>
   <meta name="description" content="{{description}}" />
+  <meta name="theme-color" content="#161617" />
   <link rel="icon" type="image/png" href="/assets/mark-ia.png" />
+  <link rel="apple-touch-icon" href="/assets/mark-ia.png" />
   <link rel="preload" href="/assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-{{head}}  <link rel="stylesheet" href="/styles.css?v=20261208-4" />
+{{head}}  <link rel="stylesheet" href="/styles.css?v=20261210-2" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============ NOTIFICATION BAR ============
-       Filled from /batches.json by src/client/batches.ts (custom "notice", else the next batch). Stays hidden when there is nothing to announce. -->
-  <div class="notice-bar theme-dark" data-notice hidden>
-    <div class="container notice-wrap">
-      <p class="notice-text"></p>
-      <a class="notice-link" href="/programs#batches">View all batches &rarr;</a>
-      <button class="notice-close" type="button" aria-label="Dismiss notification">&times;</button>
-    </div>
-  </div>
-
-  <!-- ============ HEADER / NAV ============ -->
+  <!-- ============ HEADER / NAV (frosted, sticky) ============ -->
   <header class="site-header theme-dark" id="top">
     <div class="container nav-wrap">
       <a href="/" class="logo" aria-label="iAutomatia Academy home">
         <img src="/assets/logo-ia-white.png" alt="iAutomatia" width="550" height="386" />
-        <span class="logo-text"><strong>ACADEMY</strong><small>Learn. Build. Experience</small></span>
+        <span class="logo-text"><strong>Academy</strong><small>Learn. Build. Experience</small></span>
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span>
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="/"{{current:home}}>Home</a>
@@ -43,50 +36,64 @@
     </div>
   </header>
 
-  <main>
+  <!-- ============ RIBBON (notification bar) ============
+       Filled from /batches.json by src/client/batches.ts (custom "notice", else the next batch). Stays hidden when there is nothing to announce. -->
+  <div class="notice-bar theme-gray" data-notice hidden>
+    <div class="container notice-wrap">
+      <p class="notice-text"></p>
+      <a class="notice-link link-chevron" href="/programs#batches">View all batches</a>
+      <button class="notice-close" type="button" aria-label="Dismiss notification">&times;</button>
+    </div>
+  </div>
+
+  <main id="main">
 {{content}}
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer theme-dark">
-    <div class="container footer-grid">
-      <div>
-        <a href="/" class="footer-logo" aria-label="iAutomatia Academy home">
-          <img src="/assets/logo-ia-white.png" alt="iAutomatia" width="550" height="386" />
-        </a>
-        <p class="footer-brand">IAUTOMATIA ACADEMY</p>
-        <p class="footer-tag">Learn. Build. Experience</p>
-        <p>Program real robots, not simulators. Build job-ready industrial automation skills in 12 weeks.</p>
+  <footer class="site-footer theme-gray">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="footer-logo" aria-label="iAutomatia Academy home">
+            <img src="/assets/logo-ia.png" alt="iAutomatia" width="550" height="386" />
+          </a>
+          <p class="footer-brand">IAUTOMATIA ACADEMY</p>
+          <p class="footer-tag">Learn. Build. Experience</p>
+          <p>Program real robots, not simulators. Build job-ready industrial automation skills in 12 weeks.</p>
+        </div>
+        <div>
+          <h4>Visit us</h4>
+          <address>
+            iAutomatia Academy &ndash; Hyderabad Center<br />
+            [Building / Street], [Area], Hyderabad, Telangana [PIN]
+          </address>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>Phone / WhatsApp: <a href="tel:+919154515050" class="nowrap">+91 91545 15050</a><br />Email: <a href="mailto:hr_hyd@iaroboticsacademy.com">hr_hyd@iaroboticsacademy.com</a></p>
+          <a class="link-chevron" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20automation%20training%20programs." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+        <div>
+          <h4>Programs</h4>
+          <ul class="footer-links">
+            <li><a href="/programs#foundation">Foundation &middot; 4 weeks</a></li>
+            <li><a href="/programs#integrator">Integrator &middot; 8 weeks</a></li>
+            <li><a href="/programs#specialist">Specialist &middot; 12 weeks</a></li>
+            <li><a href="/syllabus">Full 12-week syllabus</a></li>
+            <li><a href="/programs#careers">Career support</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Visit us</h4>
-        <address>
-          iAutomatia Academy &ndash; Hyderabad Center<br />
-          [Building / Street], [Area], Hyderabad, Telangana [PIN]
-        </address>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> iAutomatia Academy. All fees exclude GST. Product names and trademarks belong to their respective owners.</p>
       </div>
-      <div>
-        <h4>Contact</h4>
-        <p>Phone / WhatsApp: <a href="tel:+919154515050" class="nowrap">+91 91545 15050</a><br />Email: <a href="mailto:hr_hyd@iaroboticsacademy.com">hr_hyd@iaroboticsacademy.com</a></p>
-        <a class="btn btn-whatsapp" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20automation%20training%20programs." target="_blank" rel="noopener">Chat on WhatsApp</a>
-      </div>
-      <div>
-        <h4>Programs</h4>
-        <ul class="footer-links">
-          <li><a href="/programs#foundation">Foundation &middot; 4 weeks</a></li>
-          <li><a href="/programs#integrator">Integrator &middot; 8 weeks</a></li>
-          <li><a href="/programs#specialist">Specialist &middot; 12 weeks</a></li>
-          <li><a href="/syllabus">Full 12-week syllabus</a></li>
-          <li><a href="/programs#careers">Career support</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span id="year">2026</span> iAutomatia Academy. All fees exclude GST. Product names and trademarks belong to their respective owners.</p>
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20automation%20training%20programs." target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +91 91545 15050">WhatsApp</a>
+  <a class="whatsapp-float" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20your%20automation%20training%20programs." target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +91 91545 15050">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+  </a>
 
   <!-- Mobile-only sticky action bar -->
   <nav class="mobile-cta-bar theme-dark" aria-label="Quick actions">
@@ -97,6 +104,6 @@
     <a class="mcta mcta-demo" href="/contact">See the Lab</a>
   </nav>
 
-  <script type="module" src="/js/client/main.js?v=20261208-3"></script>
+  <script type="module" src="/js/client/main.js?v=20261210-1"></script>
 </body>
 </html>
