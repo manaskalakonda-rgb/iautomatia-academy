@@ -3,14 +3,16 @@
          ===================================================================== -->
     <section class="section theme-light" id="programs">
       <div class="container">
-        <p class="eyebrow">Programs &amp; fees</p>
-        <h1>Three levels. Each one builds on the last.</h1>
-        <p class="section-lead">All fees in INR, excluding GST. EMI options available.</p>
+        <header class="section-head">
+          <p class="eyebrow">Programs &amp; fees</p>
+          <h1>Three levels. Each one builds on the last.</h1>
+          <p class="section-lead">All fees in INR, excluding GST. EMI options available.</p>
+        </header>
 
         <div class="program-grid">
           <article class="program-card" id="foundation">
             <header>
-              <h3>Foundation</h3>
+              <h2>Foundation</h2>
               <p class="price">&#8377;35,000</p>
             </header>
             <ul class="program-stats">
@@ -31,7 +33,7 @@
           <article class="program-card program-featured theme-dark" id="integrator">
             <span class="badge">Best value</span>
             <header>
-              <h3>Integrator</h3>
+              <h2>Integrator</h2>
               <p class="price">&#8377;65,000</p>
             </header>
             <ul class="program-stats">
@@ -52,7 +54,7 @@
 
           <article class="program-card" id="specialist">
             <header>
-              <h3>Specialist</h3>
+              <h2>Specialist</h2>
               <p class="price">&#8377;95,000</p>
             </header>
             <ul class="program-stats">
@@ -73,36 +75,55 @@
           </article>
         </div>
 
-        <p class="program-more">Want the detail? <a href="/syllabus">See the full 12-week syllabus &rarr;</a></p>
+        <p class="program-more">Want the detail? <a class="link-chevron" href="/syllabus">See the full 12-week syllabus</a></p>
       </div>
     </section>
 
     <!-- =====================================================================
          UPCOMING BATCHES – listed from /batches.json by src/client/batches.ts
          ===================================================================== -->
-    <section class="section section-batches theme-light" id="batches">
-      <div class="container">
-        <p class="eyebrow">Upcoming batches</p>
-        <h2>Pick your start date</h2>
-        <p class="section-lead">12 students per batch, at most 4 per cobot cell. Weekday and weekend timings.</p>
+    <section class="section theme-gray" id="batches">
+      <div class="container container-mid">
+        <header class="section-head">
+          <p class="eyebrow">Upcoming batches</p>
+          <h2>Pick your start date</h2>
+          <p class="section-lead">12 students per batch, at most 4 per cobot cell. Weekday and weekend timings.</p>
+        </header>
         <div class="batch-list-wrap" data-batches>
-          <p class="batch-empty">New batches start every month, on weekdays and weekends. <a href="/contact">Ask us for the next start date &rarr;</a></p>
+          <p class="batch-empty">New batches start every month, on weekdays and weekends. <a class="link-chevron" href="/contact">Ask us for the next start date</a></p>
         </div>
         <p class="batch-note">Don&rsquo;t see a date or timing that suits you? <a href="/contact">Tell us when you can start</a> or <a href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20know%20the%20upcoming%20batch%20dates." target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
       </div>
     </section>
 
-    <!-- ============ CAREER SUPPORT (before the FAQ) ============ -->
+    <!-- ============ CAREER SUPPORT ============ -->
     <section class="section section-careers theme-dark" id="careers">
       <div class="container">
-        <p class="eyebrow">After the course</p>
-        <h2 class="careers-title">Career support <span class="career-tag">Specialist program</span></h2>
+        <header class="section-head">
+          <p class="eyebrow">After the course</p>
+          <h2 class="careers-title">Career support <span class="career-tag">Specialist program</span></h2>
+        </header>
 
         <div class="career-row">
           <ul class="career-items">
-            <li><strong>Portfolio review</strong><span>Resume, project video &amp; documentation</span></li>
-            <li><strong>Mock interviews</strong><span>Technical questions &amp; practical tests</span></li>
-            <li><strong>Hiring partners</strong><span>Automotive, electronics, pharma, smart manufacturing &amp; system integrators</span></li>
+            <li>
+              <span class="tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+              </span>
+              <strong>Portfolio review</strong><span>Resume, project video &amp; documentation</span>
+            </li>
+            <li>
+              <span class="tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+              </span>
+              <strong>Mock interviews</strong><span>Technical questions &amp; practical tests</span>
+            </li>
+            <li>
+              <span class="tile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h7A1.5 1.5 0 0 1 14 5.5V21"/><path d="M14 10h4.5a1.5 1.5 0 0 1 1.5 1.5V21"/><path d="M2.5 21h19"/><path d="M7.5 8h3M7.5 12h3M7.5 16h3"/></svg>
+              </span>
+              <strong>Hiring partners</strong><span>Automotive, electronics, pharma, smart manufacturing &amp; system integrators</span>
+            </li>
           </ul>
           <p class="note">We provide placement <em>support</em>; we do not guarantee jobs.</p>
         </div>

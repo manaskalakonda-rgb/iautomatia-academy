@@ -1,7 +1,7 @@
 <!-- =====================================================================
          6. ENQUIRY – Registration form (saved to NocoDB)
          ===================================================================== -->
-    <section class="section theme-light" id="enquire">
+    <section class="section theme-gray" id="enquire">
       <div class="container enquire-grid">
         <div class="enquire-copy">
           <p class="eyebrow">Visit our Hyderabad Center</p>
@@ -16,7 +16,7 @@
         <!-- Registration form: plain HTML, so it shows instantly. POST /api/register checks it and forwards it to the
              NocoDB form (src/server/registration.ts), so entries land in the same NocoDB table as before.
              Fields and options must match NocoDB: if you change the form there, change it here and in registration.ts. -->
-        <div class="enquiry-form theme-dark">
+        <div class="enquiry-form theme-light">
           <form class="reg-form" method="post" action="/api/register" data-register>
             <div class="reg-head">
               <h2>Book your free lab demo</h2>
@@ -87,12 +87,15 @@
           </form>
 
           <div class="reg-done" tabindex="-1" hidden>
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>
+            </span>
             <h2>Thank you!</h2>
             <p>One of our team members will review your details and get back to you shortly.</p>
             <a class="btn btn-whatsapp" href="https://wa.me/919154515050?text=Hi%20iAutomatia%20Academy%2C%20I%20would%20like%20to%20book%20a%20free%20lab%20demo." target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
 
-          <p class="enquiry-fallback">Form not working? <a href="https://app.nocodb.com/nc/form/5500795e-dd8f-4758-ae46-6c3625a4bdee?nc-theme=light" target="_blank" rel="noopener">Open Registration Form &rarr;</a></p>
+          <p class="enquiry-fallback">Form not working? <a class="link-chevron" href="https://app.nocodb.com/nc/form/5500795e-dd8f-4758-ae46-6c3625a4bdee?nc-theme=light" target="_blank" rel="noopener">Open registration form</a></p>
         </div>
       </div>
     </section>

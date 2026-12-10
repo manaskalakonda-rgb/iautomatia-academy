@@ -15,24 +15,91 @@ function $$<T extends Element>(selector: string, root: ParentNode = document): T
 }
 
 // ---------- Mobile navigation ----------
+// Below 900px the menu is a full-screen sheet under the header; the page behind it doesn't scroll while it's open.
+const MOBILE_NAV = "(max-width: 900px)";
+
 function initNav(): void {
   const toggle = $<HTMLButtonElement>(".nav-toggle");
   const nav = document.getElementById("site-nav");
   if (!toggle || !nav) return;
 
-  const closeNav = (): void => {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-  };
-
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setOpen = (open: boolean): void => {
+    nav.classList.toggle("open", open);
+    document.documentElement.classList.toggle("nav-open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+  $$<HTMLAnchorElement>("a", nav).forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+    setOpen(false);
+    toggle.focus();
   });
-  $$<HTMLAnchorElement>("a", nav).forEach((link) => link.addEventListener("click", closeNav));
+  // Rotating a tablet or widening the window past the breakpoint closes the sheet.
+  window.matchMedia?.(MOBILE_NAV).addEventListener?.("change", (e) => {
+    if (!e.matches) setOpen(false);
+  });
   // The current page's menu item is marked aria-current="page" at build time (scripts/build-pages.mjs).
+}
+
+// ---------- Scroll reveal ----------
+// Content below the fold eases up into place as it scrolls into view. Nothing is hidden without JavaScript,
+// with reduced motion, or when it's already on screen at load (so there's no flash).
+const REVEAL_SELECTOR = [
+  ".section-head",
+  ".audience-card",
+  ".cta-strip",
+  ".batch-list-wrap",
+  ".value-card",
+  ".explore-card",
+  ".program-card",
+  ".program-more",
+  ".career-items > li",
+  ".proof-placeholders",
+  ".phase-card",
+  ".syllabus",
+  ".tech-card",
+  ".gallery > *",
+  ".faq",
+  ".enquiry-form",
+  ".section-end-cta",
+].join(", ");
+
+function initReveal(): void {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        entry.target.classList.add("is-revealed");
+      }
+    },
+    { rootMargin: "0px 0px -6% 0px" },
+  );
+
+  const fold = window.innerHeight;
+  $$<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
+    if (el.closest(".hero") || el.getBoundingClientRect().top < fold) return;
+    // Tiles in the same row follow one another.
+    const index = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty("--reveal-delay", `${Math.min(Math.max(index, 0), 4) * 80}ms`);
+    el.classList.add("reveal");
+    // Once in place, drop the classes so the element's own transitions (e.g. hover) apply again.
+    // Only the reveal-in counts: ignore the element's own transitions and any from its children.
+    const done = (e: TransitionEvent): void => {
+      if (e.target !== el || e.propertyName !== "opacity" || !el.classList.contains("is-revealed")) return;
+      el.removeEventListener("transitionend", done);
+      el.classList.remove("reveal", "is-revealed");
+      el.style.removeProperty("--reveal-delay");
+    };
+    el.addEventListener("transitionend", done);
+    observer.observe(el);
+  });
 }
 
 // ---------- Old single-page links ----------
@@ -223,6 +290,7 @@ function initYear(): void {
 // Each page only has some of these sections; the init functions skip what isn't there.
 if (!redirectOldLinks()) {
   initNav();
+  initReveal();
   initPhotoSlots();
   void initBgVideo({ section: ".hero", layer: ".hero-bg", video: "hero-bg-video.mp4", mobileVideo: "hero-bg-video-mobile.mp4", poster: "hero-bg-poster.jpg" })
     .then((shown) => (shown ? undefined : initHeroSlideshow()));
